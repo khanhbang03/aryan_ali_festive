@@ -1,0 +1,51 @@
+:root{
+  --bg1: #ff7ab6;
+  --bg2: #7b6bff;
+  --accent: #ffd86b;
+  --glass: rgba(255,255,255,0.12);
+  --text-light: #fff;
+  --maxw: 980px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body,#confetti{height:100%}
+body{
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  height:100%;
+  background: linear-gradient(135deg,var(--bg1),var(--bg2));
+  overflow:hidden;
+  color:var(--text-light);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+.stage{position:relative;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px;}
+.hero{text-align:center;z-index:10;max-width:var(--maxw);margin-bottom:18px}
+.glow{font-size:clamp(28px,5vw,48px);line-height:1.05;margin-bottom:8px;font-weight:800;text-shadow:0 8px 30px rgba(0,0,0,0.25),0 0 18px rgba(255,255,255,0.08);}
+.name{background:linear-gradient(90deg,#fff 0%, rgba(255,255,255,0.7) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{opacity:0.95;font-weight:500;margin-top:6px;font-size:18px}
+.content{z-index:10;display:flex;gap:20px;align-items:center;justify-content:center;padding:24px;width:100%}
+.card{background:var(--glass);backdrop-filter: blur(8px);padding:24px;border-radius:16px;max-width:720px;box-shadow:0 12px 30px rgba(0,0,0,0.18);text-align:center}
+.card h2{margin-bottom:8px;font-weight:700}
+.card p{color:rgba(255,255,255,0.92);margin-bottom:12px;line-height:1.6}
+.cta{display:inline-block;padding:12px 22px;border-radius:999px;background:linear-gradient(90deg,#ffdd7a,#ff7ab6);color:#2b1736;font-weight:700;text-decoration:none;box-shadow:0 8px 24px rgba(255,125,170,0.18);transform:translateY(0);transition:transform .18s ease, box-shadow .18s ease}
+.cta:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(255,125,170,0.22)}
+
+.footer{position:relative;z-index:10;margin-top:28px;opacity:0.95}
+
+#confetti{position:fixed;left:0;top:0;width:100%;height:100%;z-index:5;pointer-events:none}
+
+/* floating emoji decorations */
+.emoji{
+  position:fixed;
+  font-size:36px;
+  z-index:6;
+  opacity:0.9;
+  transform-origin:center;
+  filter:drop-shadow(0 6px 18px rgba(0,0,0,0.25));
+}
+
+/* small responsive tweaks */
+@media (max-width:620px){
+  .glow{font-size:28px}
+  .card{padding:18px;margin:0 12px}
+  .emoji{font-size:28px}
+}
